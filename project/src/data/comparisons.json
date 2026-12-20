@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "depop-vs-poshmark-fees",
+    "title": "Depop vs Poshmark Fees",
+    "description": "Compare US Depop and Poshmark seller fees and take-home profit using the same sale price and item cost.",
+    "platforms": [
+      { "slug": "depop-fee-calculator-us" },
+      { "slug": "poshmark-comparison", "name": "Poshmark", "region": "US", "currency": "USD", "symbol": "$", "rate": 0.20, "processing": 0, "fixed": 0, "vat": false, "color": "slate", "description": "US fee comparison", "label": "Fashion resale", "feeLabel": "20% selling fee" }
+    ]
+  },
+  {
+    "slug": "ebay-vs-mercari-fees",
+    "title": "eBay vs Mercari Fees",
+    "description": "Compare US eBay and Mercari seller fees and net profit side-by-side before deciding where to list.",
+    "platforms": [
+      { "slug": "ebay-comparison", "name": "eBay", "region": "US", "currency": "USD", "symbol": "$", "rate": 0.1325, "processing": 0, "fixed": 0.40, "vat": false, "color": "blue", "description": "US fee comparison", "label": "General marketplace", "feeLabel": "13.25% + $0.40" },
+      { "slug": "mercari-fee-calculator" }
+    ]
+  }
+]

@@ -1,0 +1,39 @@
+---
+import '../styles/globals.css';
+import { ChartNoAxesCombined, ArrowUpRight, Menu } from 'lucide-react';
+import fees from '../data/fees.json';
+import comparisons from '../data/comparisons.json';
+interface Props { title: string; description?: string; }
+const { title, description = 'Free seller fee and profit calculators for ten US and UK marketplace models, plus side-by-side platform comparisons. Understand your margins before you sell.' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const nav = [{label:'Calculators',href:'/calculators/'},{label:'Compare',href:'/compare/'},{label:'About',href:'/about'},{label:'Contact',href:'/contact'}];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#09090B"/>
+    <title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/>
+    <meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta property="og:url" content={canonical}/><meta property="og:site_name" content="SellerLedger"/>
+    <meta name="twitter:card" content="summary"/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="header"><div class="nav-wrap">
+      <a class="brand" href="/" aria-label="SellerLedger home"><span class="brand-icon"><ChartNoAxesCombined size={21}/></span>Seller<span class="brand-light">Ledger</span><span class="brand-dot">.</span></a>
+      <nav class="desktop-nav" aria-label="Main navigation">{nav.map(item => <a href={item.href} class:list={{'nav-active':Astro.url.pathname.startsWith(item.href)}}>{item.label}</a>)}</nav>
+      <div class="nav-actions"><a class="nav-cta" href="/calculators/">Find your calculator <ArrowUpRight size={16}/></a><button id="menu-toggle" class="mobile-menu" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><Menu size={23}/></button></div>
+    </div><nav id="mobile-nav" hidden aria-label="Mobile navigation">{nav.map(item => <a href={item.href}>{item.label}</a>)}</nav></header>
+    <main id="main-content"><slot/></main>
+    <footer><div class="container"><div class="footer-intro"><a class="brand" href="/"><span class="brand-icon"><ChartNoAxesCombined size={20}/></span>Seller<span class="brand-light">Ledger</span><span class="brand-dot">.</span></a><p>Know your fees. Own your margins.<br/>Independent tools for the business you’re building.</p><span class="footer-private">No accounts. No tracking. Just clarity.</span></div>
+    <nav class="footer-grid" aria-label="Footer navigation"><section><h2>US calculators</h2>{fees.filter(p=>p.region==='US').map(p=><a href={`/calculators/${p.slug}/`}>{p.name} fees</a>)}</section><section><h2>UK calculators</h2>{fees.filter(p=>p.region==='UK').map(p=><a href={`/calculators/${p.slug}/`}>{p.name} fees</a>)}</section><section><h2>Fee comparisons</h2>{comparisons.map(c=><a href={`/compare/${c.slug}/`}>{c.title.replace(' Fees','')}</a>)}<a href="/compare/">All comparisons <ArrowUpRight size={13}/></a></section><section><h2>SellerLedger</h2><a href="/about">About us</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy policy</a><a href="/disclaimer">Disclaimer</a></section></nav>
+    <div class="footer-bottom"><span>© 2026 SellerLedger. All rights reserved.</span><span>Independent estimates. Not affiliated with any marketplace.</span></div></div></footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('#menu-toggle');
+      const nav = document.querySelector<HTMLElement>('#mobile-nav');
+      const closeMenu = () => { if(nav && toggle) { nav.hidden = true; toggle.setAttribute('aria-expanded','false'); toggle.setAttribute('aria-label','Open navigation'); } };
+      toggle?.addEventListener('click',()=> { if(nav) { nav.hidden = !nav.hidden; toggle.setAttribute('aria-expanded',String(!nav.hidden)); toggle.setAttribute('aria-label',nav.hidden ? 'Open navigation' : 'Close navigation'); } });
+      nav?.addEventListener('click',event=>{ if((event.target as HTMLElement).closest('a')) closeMenu(); });
+      document.addEventListener('keydown',event=>{ if(event.key==='Escape' && nav && !nav.hidden) { closeMenu(); toggle?.focus(); } });
+    </script>
+  </body>
+</html>

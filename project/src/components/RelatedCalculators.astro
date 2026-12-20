@@ -1,0 +1,11 @@
+---
+import fees from '../data/fees.json';
+import { comparisonPages } from '../utils/comparisons';
+import PlatformBadge from './PlatformBadge';
+import { ArrowUpRight, ArrowLeftRight } from 'lucide-react';
+interface Props { slug: string; region: string; name: string; }
+const { slug, region, name } = Astro.props;
+const related = fees.filter(p=>p.slug !== slug).sort((a,b)=>Number(b.region===region)-Number(a.region===region)).slice(0,3);
+const comparison = comparisonPages.find(c=>c.platforms.some(p=>p.name===name)) || comparisonPages[0];
+---
+<section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">Compare & related calculators</h2><p>Find the right marketplace for your next sale. Explore more fee models and compare your take-home.</p><div class="related-grid">{related.map(p=><a class="related-card" href={`/calculators/${p.slug}/`}><PlatformBadge name={p.name} size={36}/><small>{p.region} · {p.currency}</small><h3>{p.name} fee calculator</h3><span>Calculate profit <ArrowUpRight size={16}/></span></a>)}<a class="related-card" href={`/compare/${comparison.slug}/`}><span class="compare-icon"><ArrowLeftRight size={28}/></span><small>US · Side-by-side</small><h3>{comparison.title}</h3><span>Compare fees <ArrowUpRight size={16}/></span></a></div></section>

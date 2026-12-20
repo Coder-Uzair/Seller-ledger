@@ -1,0 +1,6 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { comparisonPages } from '../../utils/comparisons';
+import { ArrowUpRight } from 'lucide-react';
+---
+<Layout title="Compare Seller Fees & Net Profit (US, 2026) | SellerLedger" description="Compare Depop vs Poshmark and eBay vs Mercari fees. Enter one sale price and item cost to see which US marketplace offers higher estimated profit."><section class="container calculator-page"><div class="page-heading"><span class="eyebrow">SELL WHERE YOUR NUMBERS WORK</span><h1>Compare marketplace fees.</h1><p>One sale price. One item cost. Two take-home estimates. Find the lower-fee option before you list.</p></div><div class="comparison-directory">{comparisonPages.map(comparison => <a class="comparison-link" href={`/compare/${comparison.slug}/`}><span class="eyebrow">US · USD · 2026</span><h2>{comparison.title}</h2><p>{comparison.description}</p><span>Compare net profit <ArrowUpRight size={18}/></span></a>)}</div></section></Layout>
